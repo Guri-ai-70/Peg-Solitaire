@@ -52,9 +52,13 @@
       linear-gradient(150deg, var(--board-light), var(--board) 45%, var(--board-edge) 130%);
     box-shadow:inset 0 2px 3px rgba(255,220,170,0.35), inset 0 -3px 6px rgba(0,0,0,0.5), 0 14px 30px rgba(0,0,0,0.55);
     border:2px solid var(--board-edge); }
-  .board-frame { display:grid;
-    grid-template-columns: clamp(16px,4.5vw,22px) min(88vw,56vh,420px);
-    grid-template-rows: min(88vw,56vh,420px) clamp(16px,4.5vw,22px);
+  /* Board side: fit what's left of the screen width after body padding (24px), wrap padding,
+     wrap border (4px), row-label column and gap - so the board never overflows on phones. */
+  .board-frame { --board-size: min(88vw, 56vh, 420px,
+      calc(100vw - 24px - 2 * clamp(14px,4vw,26px) - 4px - clamp(16px,4.5vw,22px) - clamp(4px,1.4vw,9px) - 2px));
+    display:grid;
+    grid-template-columns: clamp(16px,4.5vw,22px) var(--board-size);
+    grid-template-rows: var(--board-size) clamp(16px,4.5vw,22px);
     gap:clamp(4px,1.4vw,9px); }
   .col-labels { grid-column:2; grid-row:2; display:grid; grid-template-columns:repeat(7,1fr);
     gap:clamp(4px,1.4vw,9px); align-items:center; justify-items:center;
@@ -63,7 +67,7 @@
     gap:clamp(4px,1.4vw,9px); align-items:center; justify-items:center;
     font-size:clamp(15px,3.4vw,18px); color:var(--accent); opacity:0.85; }
   .board { grid-column:2; grid-row:1; display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(7,1fr);
-    gap:clamp(4px,1.4vw,9px); width:min(88vw,56vh,420px); aspect-ratio:1/1; }
+    gap:clamp(4px,1.4vw,9px); width:var(--board-size); aspect-ratio:1/1; }
   .cell { position:relative; cursor:pointer; }
   .cell.void { visibility:hidden; }
   .hole, .peg { pointer-events:none; }
